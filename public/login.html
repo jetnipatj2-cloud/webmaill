@@ -1,29 +1,35 @@
 <!DOCTYPE html>
 <html>
-
-<head>
-<title>Login</title>
-</head>
-
 <body>
 
-<h2>Login</h2>
+<h2>Temp Mail Login</h2>
 
-<input placeholder="username">
-<br><br>
-
-<input type="password" placeholder="password">
-<br><br>
+<input id="email" placeholder="email">
+<input id="password" placeholder="password">
 
 <button onclick="login()">Login</button>
 
 <script>
 
-function login(){
+async function login(){
+
+let email=document.getElementById("email").value
+let password=document.getElementById("password").value
+
+await fetch("/login",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({email,password})
+})
+
 window.location="inbox.html"
+
 }
 
 </script>
 
 </body>
 </html>
+เขียนถึง Jxnp Haru

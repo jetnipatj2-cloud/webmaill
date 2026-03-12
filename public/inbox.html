@@ -1,23 +1,22 @@
 <!DOCTYPE html>
 <html>
-
-<head>
-<title>Inbox</title>
-</head>
-
 <body>
 
 <h2>Inbox</h2>
+
+<button onclick="load()">Load Emails</button>
 
 <ul id="list"></ul>
 
 <script>
 
-fetch("/emails")
-.then(res=>res.json())
-.then(data=>{
+async function load(){
+
+let res=await fetch("/emails")
+let data=await res.json()
 
 let list=document.getElementById("list")
+list.innerHTML=""
 
 data["hydra:member"].forEach(mail=>{
 
@@ -28,9 +27,10 @@ list.appendChild(li)
 
 })
 
-})
+}
 
 </script>
 
 </body>
 </html>
+เขียนถึง Jxnp Haru

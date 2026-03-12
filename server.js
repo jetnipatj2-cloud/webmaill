@@ -3,26 +3,46 @@ const axios = require("axios")
 
 const app = express()
 
+app.use(express.json())
 app.use(express.static("public"))
 
+let token = ""
+
+app.post("/login", async (req,res)=>{
+    try{
+
+        const response = await axios.post("https://api.mail.tm/token",{
+            address:req.body.email,
+            password:req.body.password
+        })
+
+        token = response.data.token
+
+        res.json({success:true})
+
+    }catch(e){
+        res.json({error:"login failed"})
+    }
+})
+
 app.get("/emails", async (req,res)=>{
+    try{
 
-try{
+        const response = await axios.get("https://api.mail.tm/messages",{
+            headers:{
+                Authorization:`Bearer ${token}`
+            }
+        })
 
-let response = await axios.get("https://api.mail.tm/messages")
+        res.json(response.data)
 
-res.json(response.data)
-
-}catch(e){
-
-res.json({error:"cannot load mail"})
-
-}
-
+    }catch(e){
+        res.json({error:"cannot load mail"})
+    }
 })
 
 const PORT = process.env.PORT || 3000
 
-app.listen(PORT, ()=>{
-console.log("Server running")
+app.listen(PORT,()=>{
+console.log("server running")
 })
