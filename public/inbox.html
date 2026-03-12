@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Inbox</title>
+</head>
+
+<body>
+
+<h2>Inbox</h2>
+
+<ul id="list"></ul>
+
+<script>
+
+fetch("/emails")
+.then(res=>res.json())
+.then(data=>{
+
+let list=document.getElementById("list")
+
+data["hydra:member"].forEach(mail=>{
+
+let li=document.createElement("li")
+li.innerText=mail.subject
+
+list.appendChild(li)
+
+})
+
+})
+
+</script>
+
+</body>
+</html>
